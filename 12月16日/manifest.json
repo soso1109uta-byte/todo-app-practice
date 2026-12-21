@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Team Focus Todo",
+  "version": "1.0",
+  "description": "自分とチームのタスク・今やっている作業・優先順位を管理する拡張機能",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"]
+}

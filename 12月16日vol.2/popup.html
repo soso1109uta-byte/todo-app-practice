@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Focus Todo</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <h1 class="title">TEAM TODO</h1>
+        <div class="header-actions">
+          <button type="button" id="toggleMemberMgrBtn" class="btn btn-slate btn-xs">
+            メンバー
+          </button>
+          <button type="button" id="openAddModalBtn" class="btn btn-add btn-xs">
+            ＋ タスク追加
+          </button>
+        </div>
+      </div>
+      <div class="actor-row">
+        <label for="actorSelect">操作者:</label>
+        <select id="actorSelect"></select>
+      </div>
+    </header>
+
+    <!-- 3タブナビゲーション -->
+    <nav class="main-tabs">
+      <button type="button" class="main-tab-btn active" data-tab="my">
+        マイタスク
+      </button>
+      <button type="button" class="main-tab-btn" data-tab="team">
+        チーム状況
+      </button>
+      <button type="button" class="main-tab-btn" data-tab="notify">
+        通知 <span id="notifyBadge" class="notify-badge hidden">0</span>
+      </button>
+    </nav>
+
+    <!-- 独立タスク追加モーダル -->
+    <div id="addTaskModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <span class="section-label">新しいタスクを追加</span>
+          <button type="button" id="closeAddModalBtn" class="btn btn-slate btn-xs">
+            閉じる
+          </button>
+        </div>
+        <form id="todoForm" class="todo-form">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="タスク内容を入力"
+            required
+          />
+          <div class="form-controls">
+            <select id="targetMemberSelect" title="担当者"></select>
+            <select id="prioritySelect" title="優先順位">
+              <option value="high">優先度: 高</option>
+              <option value="medium" selected>優先度: 中</option>
+              <option value="low">優先度: 低</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="cancelAddModalBtn" class="btn btn-slate">
+              キャンセル
+            </button>
+            <button type="submit" class="btn btn-add">追加する</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- メンバー追加・名前変更・削除パネル -->
+    <section id="memberManager" class="member-manager hidden">
+      <div class="section-label">メンバーの追加・変更・削除</div>
+      <div class="member-add-row">
+        <input type="text" id="newMemberInput" placeholder="新しいメンバー名" />
+        <button type="button" id="addMemberBtn" class="btn btn-add btn-xs">追加</button>
+      </div>
+      <ul id="memberManageList" class="member-manage-list"></ul>
+    </section>
+
+    <!-- タブ1: マイタスク -->
+    <main id="panelMy" class="tab-panel">
+      <section class="calendar-box">
+        <div class="calendar-header">
+          <span class="section-label">今日の会議・予定</span>
+          <button type="button" id="syncCalendarBtn" class="btn btn-meet btn-xs">
+            予定を取得
+          </button>
+        </div>
+        <div id="calendarStatus" class="calendar-status"></div>
+        <ul id="calendarList" class="calendar-list"></ul>
+      </section>
+
+      <div class="panel-subhead">
+        <span id="myTaskHeading" class="section-label">自分のタスク</span>
+        <span id="myTaskCount" class="count-label"></span>
+      </div>
+      <ul id="myTodoList" class="todo-list"></ul>
+    </main>
+
+    <!-- タブ2: チーム状況 -->
+    <main id="panelTeam" class="tab-panel hidden">
+      <div class="panel-subhead">
+        <span class="section-label">メンバー別の現在のステータス</span>
+      </div>
+      <div id="teamStatusList" class="team-status-list"></div>
+    </main>
+
+    <!-- タブ3: 通知 -->
+    <main id="panelNotify" class="tab-panel hidden">
+      <div class="panel-subhead">
+        <span class="section-label">更新・通知</span>
+        <div class="notify-actions">
+          <button type="button" id="markAllReadBtn" class="btn btn-slate btn-xs">
+            すべて既読
+          </button>
+          <button type="button" id="clearNotifyBtn" class="btn btn-delete btn-xs">
+            クリア
+          </button>
+        </div>
+      </div>
+      <ul id="notifyList" class="notify-list"></ul>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

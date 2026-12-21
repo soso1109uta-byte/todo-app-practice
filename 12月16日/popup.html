@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Focus Todo</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">TEAM TODO</h1>
+      <div class="actor-box">
+        <label for="actorSelect">操作者:</label>
+        <select id="actorSelect">
+          <option value="自分">自分</option>
+          <option value="上司（佐藤）">上司（佐藤）</option>
+          <option value="同僚（鈴木）">同僚（鈴木）</option>
+          <option value="同僚（田中）">同僚（田中）</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- 全員の「今やっている作業」が一目でわかるエリア -->
+    <section class="now-working-box">
+      <div class="section-label">NOW WORKING（作業中）</div>
+      <div id="nowWorkingList" class="now-working-list"></div>
+    </section>
+
+    <!-- 誰のリストを見るか切り替え -->
+    <nav id="memberTabs" class="member-tabs"></nav>
+
+    <!-- タスク追加フォーム -->
+    <form id="todoForm" class="todo-form">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="タスクを入力（選択中の人のリストに追加）"
+        required
+      />
+      <div class="form-controls">
+        <select id="prioritySelect" title="優先順位">
+          <option value="high">優先度: 高</option>
+          <option value="medium" selected>優先度: 中</option>
+          <option value="low">優先度: 低</option>
+        </select>
+        <button type="submit" class="btn btn-add">＋ 追加</button>
+      </div>
+    </form>
+
+    <!-- タスク一覧 -->
+    <ul id="todoList" class="todo-list"></ul>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

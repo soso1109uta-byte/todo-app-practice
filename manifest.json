@@ -1,0 +1,14 @@
+{
+	"manifest_version": 3,
+	"name": "Daily Tasks",
+	"version": "1.0",
+	"description": "シンプルなTODO管理アプリ",
+	"permissions": [
+		"sidePanel",
+		"storage"
+	],
+	"side_panel": {
+		"default_path": "sidepanel.html"
+	}
+}
+# push　練習

@@ -1,0 +1,600 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  background-color: #121212;
+  color: #f3f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+}
+
+.app {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ヘッダー */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid #3f3f46;
+  padding-bottom: 8px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actor-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.actor-row select {
+  flex: 1;
+}
+
+select,
+input[type="text"] {
+  border: 1px solid #52525b;
+  background: #1e1e20;
+  color: #f3f4f6;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+input[type="text"]::placeholder {
+  color: #a1a1aa;
+}
+
+select:focus,
+input[type="text"]:focus {
+  outline: none;
+  border-color: #a1a1aa;
+}
+
+/* 3タブ */
+.main-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.main-tab-btn {
+  border: 1px solid #3f3f46;
+  background: #1c1c1e;
+  color: #d4d4d8;
+  padding: 8px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.main-tab-btn.active {
+  background: #f3f4f6;
+  color: #111111;
+  border-color: #f3f4f6;
+}
+
+.notify-badge {
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* タブパネル */
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel-subhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #e4e4e7;
+}
+
+.count-label {
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+/* 独立タスク追加モーダル */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 14px;
+  z-index: 50;
+}
+
+.modal-card {
+  width: 100%;
+  background: #1c1c1e;
+  border: 1px solid #52525b;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.form-controls select {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* メンバー管理パネル */
+.member-manager {
+  border: 1px solid #3f3f46;
+  background-color: #1c1c1e;
+  padding: 10px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.member-add-row {
+  display: flex;
+  gap: 6px;
+}
+
+.member-add-row input {
+  flex: 1;
+}
+
+.member-manage-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.member-manage-item {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.member-manage-item input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Googleカレンダー */
+.calendar-box {
+  border: 1px solid #3f3f46;
+  background-color: #1c1c1e;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.calendar-status {
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.calendar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.calendar-list:empty {
+  margin-top: 0;
+}
+
+.calendar-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border: 1px solid #3f3f46;
+  background-color: #121212;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.calendar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.calendar-time {
+  font-size: 10px;
+  font-weight: 700;
+  color: #a1a1aa;
+}
+
+.calendar-title {
+  font-weight: 600;
+  color: #f3f4f6;
+  word-break: break-word;
+}
+
+/* チーム状況カード */
+.team-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.member-card {
+  border: 1px solid #3f3f46;
+  background: #1c1c1e;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.member-card.has-working {
+  border-color: #ea580c;
+}
+
+.member-card-header {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.member-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.member-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.member-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.status-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.status-working {
+  background: #ea580c;
+  color: #ffffff;
+}
+
+.status-idle {
+  background: #3f3f46;
+  color: #d4d4d8;
+}
+
+.member-card-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.member-current-task {
+  color: #f3f4f6;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.member-idle-text {
+  color: #71717a;
+  font-size: 11px;
+}
+
+.member-counts {
+  font-size: 10px;
+  color: #a1a1aa;
+  white-space: nowrap;
+}
+
+.member-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.member-card-tasks {
+  border-top: 1px solid #3f3f46;
+  padding: 8px;
+  background: #141416;
+}
+
+/* ボタン */
+.btn {
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-xs {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.btn-slate {
+  background-color: #475569;
+}
+
+.btn-add {
+  background-color: #2563eb; /* 青 */
+}
+
+.btn-meet {
+  background-color: #0284c7; /* 水色 */
+}
+
+.btn-work {
+  background-color: #52525b;
+  font-size: 11px;
+  padding: 4px 7px;
+}
+
+.btn-work.is-working {
+  background-color: #ea580c; /* オレンジ */
+}
+
+.btn-done {
+  background-color: #16a34a; /* 緑 */
+  font-size: 11px;
+  padding: 4px 7px;
+}
+
+.btn-done.is-completed {
+  background-color: #4b5563;
+}
+
+.btn-delete {
+  background-color: #dc2626; /* 赤 */
+  font-size: 11px;
+  padding: 4px 7px;
+}
+
+/* タスク一覧 */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.todo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid #3f3f46;
+  padding: 8px 9px;
+  border-radius: 4px;
+  background: #1c1c1e;
+}
+
+.todo-item.working-row {
+  border: 2px solid #f3f4f6;
+  background: #27272a;
+}
+
+.todo-title {
+  font-weight: 600;
+  color: #f3f4f6;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.todo-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.todo-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.priority-badge {
+  border: 1px solid #71717a;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 700;
+  color: #e4e4e7;
+}
+
+.priority-high {
+  background: #f3f4f6;
+  color: #111111;
+  border-color: #f3f4f6;
+}
+
+.working-badge {
+  background: #ea580c;
+  color: #ffffff;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* 完了タスク：文字を薄くして横線 */
+.todo-item.completed .todo-title {
+  color: #6b7280;
+  text-decoration: line-through;
+}
+
+.todo-item.completed .todo-meta {
+  opacity: 0.45;
+}
+
+/* 通知リスト */
+.notify-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.notify-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.notify-item {
+  border: 1px solid #3f3f46;
+  background: #1c1c1e;
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.notify-item.unread {
+  border-left: 3px solid #2563eb;
+  background: #22252b;
+}
+
+.notify-text {
+  font-size: 12px;
+  color: #f3f4f6;
+  line-height: 1.4;
+}
+
+.notify-time {
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.empty-msg {
+  color: #a1a1aa;
+  font-size: 12px;
+  padding: 8px 0;
+}
