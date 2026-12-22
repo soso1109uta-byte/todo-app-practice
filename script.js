@@ -22,3 +22,5 @@ addButton.addEventListener("click", function() {
 //push練習
 //push練習
 //push練習
+//push練習
+//push練習
